@@ -9,7 +9,7 @@ from .tkg import apply_tkg_noise, COLOR_SETS, COLOR_SET_MAP
 def patch_first_sample(
     shift: float,
     grid_factor: int,
-    channels: list[int],
+    channels: list[float],
 ):
     def sampler_sample_wrapper(
         sampler,
@@ -184,9 +184,9 @@ class ApplyTKGChromaKeyAdvanced:
 
         return (_model,)
 
-    def validate_channels(self, channels: str) -> list[int]:
+    def validate_channels(self, channels: str) -> list[float]:
         try:
-            channel_list = [int(c.strip()) for c in channels.split(",")]
+            channel_list = [float(c.strip()) for c in channels.split(",")]
             return channel_list
         except ValueError:
             raise ValueError(

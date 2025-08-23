@@ -8,7 +8,7 @@ def get_mean_shifted_latents(
     latents: torch.Tensor,
     shift: float = 0.11,
     delta_shift: float = 0.1,
-    channels: list[int] = [0, 1, 1, 0],  # list of {-1, 0, 1}
+    channels: list[float] = [0, 1, 1, 0],  # list of {-1, 0, 1}
 ) -> torch.Tensor:
     shifted_latents = latents.clone()
 
@@ -64,7 +64,7 @@ def apply_tkg_noise(
     delta_shift: float = 0.1,
     std_dev: float = 0.5,
     factor: int = 8,
-    channels: list[int] = [1, 2],
+    channels: list[float] = [0, 1, 1, 0],
 ):
     batch_size, num_channels, latent_height, latent_width = latents.shape
 
@@ -99,7 +99,7 @@ def apply_tkg_noise(
 
 class ColorSet(NamedTuple):
     name: str
-    channels: list[int]
+    channels: list[float]
 
 
 # ref: Figure 28. Additional Result in various color Background with SD
